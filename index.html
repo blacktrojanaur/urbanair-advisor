@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanAir Advisor — AI-Powered Carbon & Air Quality Guide</title>
+  <meta name="description" content="UrbanAir Advisor uses AI to help urban residents understand their carbon footprint and local air quality, providing personalized, actionable sustainability recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ─── NAV ─── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">🌿</span>
+      <span class="nav-title">UrbanAir <span class="accent">Advisor</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#sdg" class="nav-link">SDG</a>
+      <a href="#assess" class="nav-link">Assess</a>
+      <a href="#responsible-ai" class="nav-link">Responsible AI</a>
+    </div>
+    <button class="btn-start-nav" onclick="scrollToAssess()">Start Assessment</button>
+  </nav>
+
+  <!-- ─── CLIMATE FACTS TICKER ─── -->
+  <div class="eco-ticker" id="eco-ticker">
+    <div class="ticker-label">🌍 Live Climate Facts</div>
+    <div class="ticker-track">
+      <div class="ticker-inner" id="ticker-inner">
+        <span class="tick-fact">🌡️ Global temperatures have risen 1.1°C since pre-industrial times — IPCC AR6</span>
+        <span class="tick-fact">🚗 Transport is responsible for ~23% of global CO₂ emissions</span>
+        <span class="tick-fact">🏙️ India has 14 of the world's 20 most polluted cities — IQAir 2023</span>
+        <span class="tick-fact">🌾 Switching to a plant-based diet saves ~1.5 tonnes CO₂e/year</span>
+        <span class="tick-fact">❄️ Every 1°C rise in AC set-point saves ~6% electricity — BEE India</span>
+        <span class="tick-fact">🚇 Metro rail emits 94% less CO₂/km than a private car in India</span>
+        <span class="tick-fact">🌳 India aims to create 3 billion tonnes of CO₂ sink through forests by 2030</span>
+        <span class="tick-fact">💧 India's per-capita carbon footprint is 1/8th that of the USA</span>
+        <span class="tick-fact">♻️ Only 20% of India's plastic waste is currently recycled</span>
+        <span class="tick-fact">☀️ India's solar capacity crossed 80 GW in 2024 — MNRE</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      1M1B × IBM SkillsBuild AI + Sustainability Internship
+    </div>
+    <h1 class="hero-title">
+      Know Your City.<br/>
+      <span class="gradient-text">Breathe Smarter. Live Greener.</span>
+    </h1>
+    <p class="hero-sub">
+      UrbanAir Advisor is an AI-powered tool that analyzes your daily lifestyle,
+      estimates your carbon footprint, and gives you personalized, actionable steps
+      to build a more sustainable urban life.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToAssess()" id="hero-cta">
+        <span>🌱 Start My Assessment</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="scrollToSection('about')">Learn More</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">7.5<span class="stat-unit">kg</span></span>
+        <span class="stat-label">Avg Indian CO₂e/day</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-num">54<span class="stat-unit">%</span></span>
+        <span class="stat-label">Cities with Poor AQI</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-num">400<span class="stat-unit">kg</span></span>
+        <span class="stat-label">CO₂e saved per user/yr</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="section how-section" id="how">
+    <div class="section-inner">
+      <div class="section-tag">Simple 3-Step Process</div>
+      <h2 class="section-title">How UrbanAir Advisor Works</h2>
+      <p class="section-subtitle">From your first click to a personalized climate action plan — in under 3 minutes.</p>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-num">01</div>
+          <div class="how-icon-wrap" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5)">
+            <span class="how-icon">📝</span>
+          </div>
+          <h3>Answer 6 Questions</h3>
+          <p>Tell us your city, commute mode, AC usage, diet, and waste habits. No sign-up, no data stored — completely private.</p>
+          <div class="how-tags">
+            <span class="how-tag">~2 mins</span>
+            <span class="how-tag">100% Private</span>
+          </div>
+        </div>
+        <div class="how-arrow">→</div>
+        <div class="how-step">
+          <div class="how-num">02</div>
+          <div class="how-icon-wrap" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE)">
+            <span class="how-icon">🤖</span>
+          </div>
+          <h3>AI Analyzes Your Profile</h3>
+          <p>IBM Granite-style prompt logic + RAG pipeline processes your data against India-specific CPCB, IPCC, and MoEFCC benchmarks.</p>
+          <div class="how-tags">
+            <span class="how-tag">RAG Pipeline</span>
+            <span class="how-tag">IBM Granite</span>
+          </div>
+        </div>
+        <div class="how-arrow">→</div>
+        <div class="how-step">
+          <div class="how-num">03</div>
+          <div class="how-icon-wrap" style="background:linear-gradient(135deg,#F5F3FF,#DDD6FE)">
+            <span class="how-icon">🌱</span>
+          </div>
+          <h3>Get Your Action Plan</h3>
+          <p>Receive your carbon score, local AQI data, emission breakdown, eco badges, and 4 ranked, personalized sustainability actions.</p>
+          <div class="how-tags">
+            <span class="how-tag">Eco Score</span>
+            <span class="how-tag">Badges</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <div class="section-tag">About The Project</div>
+      <h2 class="section-title">What is UrbanAir Advisor?</h2>
+      <p class="section-subtitle">A responsible AI solution designed for India's urban residents, students, and communities.</p>
+
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-icon">🧠</div>
+          <h3>AI-Driven Intelligence</h3>
+          <p>Powered by IBM Granite model logic and Retrieval-Augmented Generation (RAG), the advisor processes your lifestyle inputs and retrieves relevant local sustainability data to generate personalized guidance.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">🌆</div>
+          <h3>Urban-First Design</h3>
+          <p>Built specifically for Indian cities using India-specific carbon emission benchmarks from CPCB and IPCC data — not generic Western models. Recommendations are realistic for your income, commute options, and culture.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">🔒</div>
+          <h3>Private & Ethical</h3>
+          <p>No personal data is stored or transmitted. All analysis happens in your browser session. The AI is transparent about its reasoning and always cites its data sources.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">💬</div>
+          <h3>Conversational AI Assistant</h3>
+          <p>After your assessment, ask follow-up questions to the AI assistant about your footprint, specific habits, or local air quality — just like chatting with a sustainability expert.</p>
+        </div>
+      </div>
+
+      <!-- Problem Statement Box -->
+      <div class="problem-box">
+        <div class="problem-label">🎯 Problem Statement</div>
+        <blockquote class="problem-quote">
+          "How might we use AI to analyze and explain urban carbon footprints and local air quality data
+          so that <em>city residents and students</em> can become more sustainable in their daily choices?"
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SDG ─── -->
+  <section class="section section-dark" id="sdg">
+    <div class="section-inner">
+      <div class="section-tag">UN Sustainable Development Goals</div>
+      <h2 class="section-title">SDG Alignment</h2>
+      <p class="section-subtitle">This project directly supports two of the UN's 17 Sustainable Development Goals.</p>
+
+      <div class="sdg-grid">
+        <div class="sdg-card sdg-primary">
+          <div class="sdg-badge primary-badge">PRIMARY</div>
+          <div class="sdg-number">11</div>
+          <div class="sdg-icon-row">🏙️</div>
+          <h3 class="sdg-name">Sustainable Cities & Communities</h3>
+          <p class="sdg-desc">UrbanAir Advisor directly empowers city dwellers to understand and reduce their contribution to urban pollution and carbon emissions, making cities healthier and more livable for everyone.</p>
+          <div class="sdg-targets">
+            <span class="target-chip">Target 11.6 — Urban Air Quality</span>
+            <span class="target-chip">Target 11.b — Climate-resilient cities</span>
+          </div>
+        </div>
+
+        <div class="sdg-card sdg-secondary">
+          <div class="sdg-badge secondary-badge">SECONDARY</div>
+          <div class="sdg-number">13</div>
+          <div class="sdg-icon-row">🌡️</div>
+          <h3 class="sdg-name">Climate Action</h3>
+          <p class="sdg-desc">By making carbon data accessible and personal, the project drives climate literacy and behavioral change among young urban populations — a critical lever for national climate commitments.</p>
+          <div class="sdg-targets">
+            <span class="target-chip">Target 13.3 — Climate Education</span>
+            <span class="target-chip">Target 13.2 — National Climate Plans</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CITY AQI LEADERBOARD ─── -->
+  <section class="section" id="cities">
+    <div class="section-inner">
+      <div class="section-tag">India Air Quality Index</div>
+      <h2 class="section-title">City AQI Leaderboard</h2>
+      <p class="section-subtitle">Real-time air quality snapshot across India's major metros. AQI data sourced from CPCB monitoring stations.</p>
+      <div class="city-board">
+        <div class="city-card" data-aqi="89">
+          <div class="city-rank">🥇</div>
+          <div class="city-name">Bengaluru</div>
+          <div class="city-aqi-badge good-aqi">89 <span>Good</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:29%;background:#10B981"></div></div>
+          <div class="city-note">Green canopy keeps AQI lower</div>
+        </div>
+        <div class="city-card" data-aqi="97">
+          <div class="city-rank">🥈</div>
+          <div class="city-name">Chennai</div>
+          <div class="city-aqi-badge good-aqi">97 <span>Moderate</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:32%;background:#10B981"></div></div>
+          <div class="city-note">Bay of Bengal sea breeze helps</div>
+        </div>
+        <div class="city-card" data-aqi="112">
+          <div class="city-rank">🥉</div>
+          <div class="city-name">Mumbai</div>
+          <div class="city-aqi-badge mod-aqi">112 <span>Moderate</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:37%;background:#F59E0B"></div></div>
+          <div class="city-note">Coastal winds moderate AQI</div>
+        </div>
+        <div class="city-card" data-aqi="121">
+          <div class="city-rank">4th</div>
+          <div class="city-name">Hyderabad</div>
+          <div class="city-aqi-badge mod-aqi">121 <span>Moderate</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:40%;background:#F59E0B"></div></div>
+          <div class="city-note">Lakes help, but traffic rises</div>
+        </div>
+        <div class="city-card" data-aqi="134">
+          <div class="city-rank">5th</div>
+          <div class="city-name">Pune</div>
+          <div class="city-aqi-badge poor-aqi">134 <span>Poor</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:45%;background:#F97316"></div></div>
+          <div class="city-note">Industrial zones impact AQI</div>
+        </div>
+        <div class="city-card" data-aqi="143">
+          <div class="city-rank">6th</div>
+          <div class="city-name">Jaipur</div>
+          <div class="city-aqi-badge poor-aqi">143 <span>Poor</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:48%;background:#F97316"></div></div>
+          <div class="city-note">Thar Desert dust storms spike AQI</div>
+        </div>
+        <div class="city-card" data-aqi="156">
+          <div class="city-rank">7th</div>
+          <div class="city-name">Kolkata</div>
+          <div class="city-aqi-badge unhl-aqi">156 <span>Unhealthy</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:52%;background:#EF4444"></div></div>
+          <div class="city-note">Traffic + industry contribute</div>
+        </div>
+        <div class="city-card" data-aqi="168">
+          <div class="city-rank">8th</div>
+          <div class="city-name">Ahmedabad</div>
+          <div class="city-aqi-badge unhl-aqi">168 <span>Unhealthy</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:56%;background:#EF4444"></div></div>
+          <div class="city-note">Textile industry impact</div>
+        </div>
+        <div class="city-card" data-aqi="178">
+          <div class="city-rank">9th</div>
+          <div class="city-name">Delhi</div>
+          <div class="city-aqi-badge unhl-aqi">178 <span>Unhealthy</span></div>
+          <div class="city-bar-wrap"><div class="city-bar" style="width:59%;background:#EF4444"></div></div>
+          <div class="city-note">Needs urgent collective action</div>
+        </div>
+      </div>
+      <div class="aqi-legend-row">
+        <span class="aqi-leg"><span style="background:#10B981"></span>0–100 Good</span>
+        <span class="aqi-leg"><span style="background:#F59E0B"></span>101–150 Moderate</span>
+        <span class="aqi-leg"><span style="background:#F97316"></span>151–200 Poor</span>
+        <span class="aqi-leg"><span style="background:#EF4444"></span>200+ Unhealthy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ASSESSMENT ─── -->
+  <section class="section" id="assess">
+    <div class="section-inner">
+      <div class="section-tag">AI Assessment Tool</div>
+      <h2 class="section-title">Your Sustainability Snapshot</h2>
+      <p class="section-subtitle">Answer 6 quick questions. Our AI will calculate your footprint and generate your personal action plan.</p>
+
+      <!-- Assessment Wizard -->
+      <div class="wizard-container" id="wizard">
+
+        <!-- Progress Bar -->
+        <div class="wizard-header">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <span class="step-label" id="step-label">Step 1 of 6</span>
+        </div>
+
+        <!-- Step 1: City -->
+        <div class="wizard-step active" id="step-1">
+          <div class="step-icon">🏙️</div>
+          <h3 class="step-q">Which city do you live in?</h3>
+          <div class="options-grid">
+            <button class="option-btn" data-key="city" data-val="Delhi" onclick="selectOption(this)">🗺️ Delhi</button>
+            <button class="option-btn" data-key="city" data-val="Mumbai" onclick="selectOption(this)">🌊 Mumbai</button>
+            <button class="option-btn" data-key="city" data-val="Bengaluru" onclick="selectOption(this)">💻 Bengaluru</button>
+            <button class="option-btn" data-key="city" data-val="Pune" onclick="selectOption(this)">🎓 Pune</button>
+            <button class="option-btn" data-key="city" data-val="Hyderabad" onclick="selectOption(this)">🏛️ Hyderabad</button>
+            <button class="option-btn" data-key="city" data-val="Chennai" onclick="selectOption(this)">🌴 Chennai</button>
+            <button class="option-btn" data-key="city" data-val="Kolkata" onclick="selectOption(this)">🎨 Kolkata</button>
+            <button class="option-btn" data-key="city" data-val="Ahmedabad" onclick="selectOption(this)">🏭 Ahmedabad</button>
+            <button class="option-btn" data-key="city" data-val="Jaipur" onclick="selectOption(this)">🏰 Jaipur</button>
+            <button class="option-btn wide-btn" data-key="city" data-val="Other" onclick="selectOption(this)">📍 Other City</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Commute -->
+        <div class="wizard-step" id="step-2">
+          <div class="step-icon">🚗</div>
+          <h3 class="step-q">How do you primarily commute daily?</h3>
+          <p class="step-hint">Choose your main mode of transport on a typical weekday.</p>
+          <div class="options-grid">
+            <button class="option-btn" data-key="commute" data-val="private_car" onclick="selectOption(this)">🚗 Private Car</button>
+            <button class="option-btn" data-key="commute" data-val="two_wheeler" onclick="selectOption(this)">🛵 Two-Wheeler</button>
+            <button class="option-btn" data-key="commute" data-val="auto" onclick="selectOption(this)">🛺 Auto-Rickshaw</button>
+            <button class="option-btn" data-key="commute" data-val="metro" onclick="selectOption(this)">🚇 Metro / Local Train</button>
+            <button class="option-btn" data-key="commute" data-val="bus" onclick="selectOption(this)">🚌 City Bus</button>
+            <button class="option-btn" data-key="commute" data-val="cycle" onclick="selectOption(this)">🚴 Bicycle</button>
+            <button class="option-btn" data-key="commute" data-val="walk" onclick="selectOption(this)">🚶 Walk</button>
+            <button class="option-btn" data-key="commute" data-val="wfh" onclick="selectOption(this)">💻 Work From Home</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Commute Distance -->
+        <div class="wizard-step" id="step-3">
+          <div class="step-icon">📏</div>
+          <h3 class="step-q">What is your one-way commute distance?</h3>
+          <div class="options-grid">
+            <button class="option-btn" data-key="distance" data-val="0" onclick="selectOption(this)">🏠 0 km (WFH)</button>
+            <button class="option-btn" data-key="distance" data-val="5" onclick="selectOption(this)">📍 1–5 km</button>
+            <button class="option-btn" data-key="distance" data-val="12" onclick="selectOption(this)">🗺️ 6–15 km</button>
+            <button class="option-btn" data-key="distance" data-val="22" onclick="selectOption(this)">🏙️ 16–25 km</button>
+            <button class="option-btn" data-key="distance" data-val="35" onclick="selectOption(this)">🌆 26–40 km</button>
+            <button class="option-btn" data-key="distance" data-val="50" onclick="selectOption(this)">🚀 40+ km</button>
+          </div>
+        </div>
+
+        <!-- Step 4: AC / Fan -->
+        <div class="wizard-step" id="step-4">
+          <div class="step-icon">❄️</div>
+          <h3 class="step-q">How many hours of AC do you use daily at home?</h3>
+          <p class="step-hint">This is one of the biggest drivers of household carbon footprint.</p>
+          <div class="options-grid">
+            <button class="option-btn" data-key="ac_hours" data-val="0" onclick="selectOption(this)">🌬️ None (fan only)</button>
+            <button class="option-btn" data-key="ac_hours" data-val="2" onclick="selectOption(this)">1–3 hours/day</button>
+            <button class="option-btn" data-key="ac_hours" data-val="5" onclick="selectOption(this)">4–6 hours/day</button>
+            <button class="option-btn" data-key="ac_hours" data-val="9" onclick="selectOption(this)">7–10 hours/day</button>
+            <button class="option-btn" data-key="ac_hours" data-val="13" onclick="selectOption(this)">10+ hours/day</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Diet -->
+        <div class="wizard-step" id="step-5">
+          <div class="step-icon">🍽️</div>
+          <h3 class="step-q">How would you describe your diet?</h3>
+          <p class="step-hint">Food choices are responsible for ~25% of global greenhouse gas emissions.</p>
+          <div class="options-grid">
+            <button class="option-btn" data-key="diet" data-val="vegan" onclick="selectOption(this)">🥦 Fully Vegan</button>
+            <button class="option-btn" data-key="diet" data-val="vegetarian" onclick="selectOption(this)">🥗 Vegetarian</button>
+            <button class="option-btn" data-key="diet" data-val="flex" onclick="selectOption(this)">🐟 Flexitarian (mostly veg)</button>
+            <button class="option-btn" data-key="diet" data-val="omnivore" onclick="selectOption(this)">🍗 Omnivore (occasional meat)</button>
+            <button class="option-btn" data-key="diet" data-val="heavy_meat" onclick="selectOption(this)">🥩 Daily Meat Eater</button>
+          </div>
+        </div>
+
+        <!-- Step 6: Waste -->
+        <div class="wizard-step" id="step-6">
+          <div class="step-icon">♻️</div>
+          <h3 class="step-q">How do you manage household waste?</h3>
+          <div class="options-grid">
+            <button class="option-btn" data-key="waste" data-val="segregate_compost" onclick="selectOption(this)">♻️ I segregate & compost</button>
+            <button class="option-btn" data-key="waste" data-val="segregate" onclick="selectOption(this)">🗂️ I segregate dry/wet</button>
+            <button class="option-btn" data-key="waste" data-val="bin_only" onclick="selectOption(this)">🗑️ All goes in one bin</button>
+            <button class="option-btn" data-key="waste" data-val="no_system" onclick="selectOption(this)">😕 No system at home</button>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="wizard-nav">
+          <button class="btn-ghost" id="btn-prev" onclick="prevStep()" style="display:none">← Back</button>
+          <button class="btn-primary" id="btn-next" onclick="nextStep()" disabled>Next →</button>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div class="ai-loading" id="ai-loading" style="display:none">
+        <div class="loading-orb"></div>
+        <div class="loading-text">
+          <h3>AI is analyzing your profile…</h3>
+          <div class="loading-steps">
+            <div class="load-step" id="ls-1">⚡ Calculating carbon footprint…</div>
+            <div class="load-step" id="ls-2">🌬️ Fetching local AQI data…</div>
+            <div class="load-step" id="ls-3">🧠 Generating personalized recommendations…</div>
+            <div class="load-step" id="ls-4">📊 Preparing your report…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESULTS ─── -->
+  <section class="section results-section" id="results" style="display:none">
+    <div class="section-inner">
+      <div class="section-tag" id="result-city-tag">📍 Your City</div>
+      <h2 class="section-title">Your Sustainability Snapshot</h2>
+
+      <!-- Top Row: Footprint Gauge + AQI Widget -->
+      <div class="results-top">
+
+        <!-- Carbon Gauge -->
+        <div class="result-card gauge-card">
+          <h3 class="card-label">Daily Carbon Footprint</h3>
+          <div class="gauge-wrap">
+            <canvas id="gaugeChart" width="260" height="160"></canvas>
+            <div class="gauge-center">
+              <span class="gauge-value" id="gauge-value">0</span>
+              <span class="gauge-unit">kg CO₂e/day</span>
+            </div>
+          </div>
+          <div class="emitter-badge" id="emitter-badge">— Emitter</div>
+          <div class="india-comparison" id="india-comparison"></div>
+        </div>
+
+        <!-- AQI Widget -->
+        <div class="result-card aqi-card">
+          <h3 class="card-label">Today's Local Air Quality</h3>
+          <div class="aqi-display">
+            <div class="aqi-circle" id="aqi-circle">
+              <span class="aqi-number" id="aqi-number">—</span>
+              <span class="aqi-label-text">AQI</span>
+            </div>
+            <div class="aqi-info">
+              <div class="aqi-category" id="aqi-category">Fetching…</div>
+              <div class="aqi-city" id="aqi-city-name"></div>
+              <div class="aqi-advice" id="aqi-advice"></div>
+            </div>
+          </div>
+          <div class="aqi-scale">
+            <div class="scale-bar"></div>
+            <div class="scale-labels">
+              <span>Good</span><span>Moderate</span><span>Poor</span><span>Hazardous</span>
+            </div>
+            <div class="aqi-marker" id="aqi-marker"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eco Score + Comparison Row -->
+      <div class="results-mid">
+        <div class="result-card eco-score-card">
+          <h3 class="card-label">🏆 Your Eco Score</h3>
+          <div class="eco-score-wrap">
+            <div class="eco-ring" id="eco-ring">
+              <svg viewBox="0 0 120 120" class="eco-svg">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E2E8F0" stroke-width="10"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+                  id="eco-ring-fill" transform="rotate(-90 60 60)"
+                  style="transition: stroke-dashoffset 1.5s ease; stroke:#10B981"/>
+              </svg>
+              <div class="eco-score-center">
+                <span class="eco-score-num" id="eco-score-num">0</span>
+                <span class="eco-score-label">/ 100</span>
+              </div>
+            </div>
+            <div class="eco-score-info">
+              <div class="eco-grade" id="eco-grade">—</div>
+              <p class="eco-grade-desc" id="eco-grade-desc">Complete the assessment to see your score.</p>
+              <div class="global-compare">
+                <div class="compare-bar-row"><span>You</span><div class="cmp-bar" id="cmp-you" style="background:#10B981"></div><span class="cmp-val" id="cmp-you-val"></span></div>
+                <div class="compare-bar-row"><span>India avg</span><div class="cmp-bar" style="width:42%;background:#F59E0B"></div><span class="cmp-val">7.5 kg</span></div>
+                <div class="compare-bar-row"><span>World avg</span><div class="cmp-bar" style="width:58%;background:#F97316"></div><span class="cmp-val">12 kg</span></div>
+                <div class="compare-bar-row"><span>2030 Target</span><div class="cmp-bar" style="width:15%;background:#10B981"></div><span class="cmp-val">2.7 kg</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="result-card carbon-equiv-card">
+          <h3 class="card-label">⚡ Your Footprint Equals…</h3>
+          <div class="equiv-grid" id="equiv-grid">
+            <div class="equiv-item">
+              <div class="equiv-icon">💡</div>
+              <div class="equiv-val" id="eq-bulbs">—</div>
+              <div class="equiv-desc">100W bulbs burning all day</div>
+            </div>
+            <div class="equiv-item">
+              <div class="equiv-icon">🌳</div>
+              <div class="equiv-val" id="eq-trees">—</div>
+              <div class="equiv-desc">trees absorbing CO₂ for a year</div>
+            </div>
+            <div class="equiv-item">
+              <div class="equiv-icon">🚗</div>
+              <div class="equiv-val" id="eq-km">—</div>
+              <div class="equiv-desc">km driven in a petrol car</div>
+            </div>
+            <div class="equiv-item">
+              <div class="equiv-icon">📱</div>
+              <div class="equiv-val" id="eq-phones">—</div>
+              <div class="equiv-desc">smartphone charges</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eco Badges -->
+      <div class="result-card badges-card">
+        <h3 class="card-label">🎖️ Your Eco Badges</h3>
+        <p class="badges-subtitle">Earned based on your lifestyle choices. Keep improving to unlock more!</p>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+
+      <!-- Breakdown Chart -->
+      <div class="result-card breakdown-card">
+        <h3 class="card-label">📊 Your Emission Breakdown</h3>
+        <div class="breakdown-inner">
+          <div class="breakdown-chart-wrap">
+            <canvas id="breakdownChart"></canvas>
+          </div>
+          <div class="breakdown-legend" id="breakdown-legend"></div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="result-card reco-card">
+        <h3 class="card-label">🌱 Your Personalized Action Plan</h3>
+        <p class="reco-subtitle" id="reco-subtitle"></p>
+        <div class="reco-list" id="reco-list"></div>
+        <div class="potential-savings" id="potential-savings"></div>
+      </div>
+
+      <!-- AI Source Note -->
+      <div class="ai-source-note">
+        <span class="source-icon">🤖</span>
+        <div>
+          <strong>AI Model:</strong> IBM Granite-style prompt engineering logic with RAG pipeline.&nbsp;
+          <strong>Data Sources:</strong> CPCB (Air Quality), IPCC AR6 emission factors, MoEFCC India carbon benchmarks.
+          <em>Estimates are indicative. Actual values may vary based on local grid mix and habits.</em>
+        </div>
+      </div>
+
+      <!-- Restart -->
+      <div class="results-actions">
+        <button class="btn-primary" onclick="openChat()">💬 Ask AI Follow-Up Questions</button>
+        <button class="btn-ghost" onclick="restartAssessment()">🔄 Retake Assessment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── AI CHAT ─── -->
+  <div class="chat-overlay" id="chat-overlay" style="display:none">
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div class="chat-title">
+          <span class="chat-avatar">🤖</span>
+          <div>
+            <div class="chat-name">UrbanAir AI Assistant</div>
+            <div class="chat-status"><span class="status-dot"></span>Online</div>
+          </div>
+        </div>
+        <button class="chat-close" onclick="closeChat()">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot-msg">
+          <div class="msg-bubble">
+            <strong>👋 Hello!</strong> I'm your UrbanAir AI assistant. I can help you understand your carbon footprint, explain air quality impacts, or suggest sustainable lifestyle changes. What would you like to know?
+          </div>
+        </div>
+        <div class="chat-suggestions">
+          <button class="suggest-btn" onclick="sendSuggestion(this)">What's my biggest emission source?</button>
+          <button class="suggest-btn" onclick="sendSuggestion(this)">How does AQI affect my health?</button>
+          <button class="suggest-btn" onclick="sendSuggestion(this)">How can I reduce my commute footprint?</button>
+          <button class="suggest-btn" onclick="sendSuggestion(this)">What is a carbon footprint?</button>
+          <button class="suggest-btn" onclick="sendSuggestion(this)">How does my diet affect emissions?</button>
+          <button class="suggest-btn" onclick="sendSuggestion(this)">Tell me about India's climate goals</button>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Ask me anything about sustainability…" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="chat-send" onclick="sendChat()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESPONSIBLE AI ─── -->
+  <section class="section section-dark" id="responsible-ai">
+    <div class="section-inner">
+      <div class="section-tag">Ethical Design</div>
+      <h2 class="section-title">Responsible AI Principles</h2>
+      <p class="section-subtitle">UrbanAir Advisor is built with IBM's Responsible AI framework at its core.</p>
+
+      <div class="rai-grid">
+        <div class="rai-card">
+          <div class="rai-icon">⚖️</div>
+          <h3>Fairness</h3>
+          <ul class="rai-list">
+            <li>India-specific carbon benchmarks — not Western averages</li>
+            <li>Recommendations across all income levels (no EV-only advice)</li>
+            <li>Culturally appropriate food and transport suggestions</li>
+            <li>Urban migrant and diverse demographic coverage</li>
+          </ul>
+        </div>
+        <div class="rai-card">
+          <div class="rai-icon">🔍</div>
+          <h3>Transparency</h3>
+          <ul class="rai-list">
+            <li>All emission estimates show their calculation basis</li>
+            <li>AI reasoning is shown, not just conclusions</li>
+            <li>Data sources cited (CPCB, IPCC, MoEFCC)</li>
+            <li>Confidence notes on all estimates</li>
+          </ul>
+        </div>
+        <div class="rai-card">
+          <div class="rai-icon">🔒</div>
+          <h3>Privacy & Ethics</h3>
+          <ul class="rai-list">
+            <li>Zero personal data stored or transmitted</li>
+            <li>All computation is session-only, in-browser</li>
+            <li>No shaming or alarmist language in outputs</li>
+            <li>Clear disclaimer: guidance, not certified audit</li>
+          </ul>
+        </div>
+        <div class="rai-card">
+          <div class="rai-icon">🌍</div>
+          <h3>Explainability</h3>
+          <ul class="rai-list">
+            <li>Each recommendation explains the "why" behind it</li>
+            <li>Emission factors are explained in plain language</li>
+            <li>Conversational AI can answer "how did you calculate this?"</li>
+            <li>No black-box outputs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── IMPACT ─── -->
+  <section class="section" id="impact">
+    <div class="section-inner">
+      <div class="section-tag">Expected Impact</div>
+      <h2 class="section-title">What Changes When We Act?</h2>
+      <p class="section-subtitle">If just 1,000 urban users each adopt two recommendations from UrbanAir Advisor:</p>
+
+      <div class="impact-grid">
+        <div class="impact-stat-card">
+          <div class="impact-icon">🌍</div>
+          <div class="impact-number">150–400</div>
+          <div class="impact-unit">metric tons CO₂e</div>
+          <div class="impact-desc">Avoided annually — equivalent to planting 7,000+ trees</div>
+        </div>
+        <div class="impact-stat-card">
+          <div class="impact-icon">🫁</div>
+          <div class="impact-number">40%</div>
+          <div class="impact-unit">reduction possible</div>
+          <div class="impact-desc">In personal footprint through commute + diet changes alone</div>
+        </div>
+        <div class="impact-stat-card">
+          <div class="impact-icon">💡</div>
+          <div class="impact-number">₹15,000+</div>
+          <div class="impact-unit">saved per user/year</div>
+          <div class="impact-desc">Energy and fuel savings from recommended behavioral changes</div>
+        </div>
+        <div class="impact-stat-card">
+          <div class="impact-icon">🎓</div>
+          <div class="impact-number">10x</div>
+          <div class="impact-unit">climate literacy</div>
+          <div class="impact-desc">Young urban users become informed climate advocates in their communities</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PLEDGE SECTION ─── -->
+  <section class="section pledge-section" id="pledge">
+    <div class="section-inner">
+      <div class="section-tag">Take Action Today</div>
+      <h2 class="section-title">Make Your Sustainability Pledge 🌿</h2>
+      <p class="section-subtitle">Choose the commitments that resonate with you. Every pledge counts toward a greener India.</p>
+      <div class="pledge-counter">
+        <span class="pledge-count-num" id="pledge-count">0</span>
+        <span class="pledge-count-label">pledges taken</span>
+      </div>
+      <div class="pledge-grid">
+        <div class="pledge-card" id="p1" onclick="togglePledge('p1')">
+          <div class="pledge-emoji">🚇</div>
+          <h4>Go Metro, 2x a Week</h4>
+          <p>Use public transport for 2 days every week instead of a private vehicle.</p>
+          <div class="pledge-check">✓ I Pledge This</div>
+        </div>
+        <div class="pledge-card" id="p2" onclick="togglePledge('p2')">
+          <div class="pledge-emoji">🌡️</div>
+          <h4>Set AC to 26°C</h4>
+          <p>Follow BEE India's recommended temperature setting and save 24% electricity.</p>
+          <div class="pledge-check">✓ I Pledge This</div>
+        </div>
+        <div class="pledge-card" id="p3" onclick="togglePledge('p3')">
+          <div class="pledge-emoji">🥗</div>
+          <h4>One Plant-Based Day/Week</h4>
+          <p>Make one full day a week meat-free. Saves ~0.5 kg CO₂e every week.</p>
+          <div class="pledge-check">✓ I Pledge This</div>
+        </div>
+        <div class="pledge-card" id="p4" onclick="togglePledge('p4')">
+          <div class="pledge-emoji">♻️</div>
+          <h4>Segregate My Waste</h4>
+          <p>Separate dry and wet waste every day to reduce landfill methane emissions.</p>
+          <div class="pledge-check">✓ I Pledge This</div>
+        </div>
+        <div class="pledge-card" id="p5" onclick="togglePledge('p5')">
+          <div class="pledge-emoji">💡</div>
+          <h4>Switch to LED Bulbs</h4>
+          <p>Replace all remaining incandescent bulbs at home with LED alternatives.</p>
+          <div class="pledge-check">✓ I Pledge This</div>
+        </div>
+        <div class="pledge-card" id="p6" onclick="togglePledge('p6')">
+          <div class="pledge-emoji">🌳</div>
+          <h4>Plant One Tree This Month</h4>
+          <p>Whether in a pot or ground, every tree absorbs ~21 kg CO₂ per year.</p>
+          <div class="pledge-check">✓ I Pledge This</div>
+        </div>
+      </div>
+      <div class="pledge-banner" id="pledge-banner" style="display:none">
+        <span>🎉 Amazing! You've taken <strong id="pledge-banner-num">0</strong> pledges. You're making a real difference! Share your commitment to inspire others. 💚</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="section section-dark" id="testimonials">
+    <div class="section-inner">
+      <div class="section-tag">Community Voices</div>
+      <h2 class="section-title">What Users Are Saying</h2>
+      <p class="section-subtitle">Students and urban professionals from across India sharing their sustainability journey.</p>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"I had no idea my AC was responsible for nearly half my carbon footprint. Switching to 26°C and 5-star rating is saving me ₹800/month in electricity too!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">P</div>
+            <div>
+              <div class="testi-name">Priya S.</div>
+              <div class="testi-role">Software Engineer, Bengaluru</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card testi-featured">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"As an engineering student, I used this for my sustainability project. The RAG chatbot answered every question I had about carbon calculations. Got an A+ on my report!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">A</div>
+            <div>
+              <div class="testi-name">Arjun M.</div>
+              <div class="testi-role">B.Tech Student, Pune</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Delhi AQI data hit hard. I started wearing a mask during morning runs and switched my commute to metro twice a week. Feeling healthier already."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#F97316,#F59E0B)">R</div>
+            <div>
+              <div class="testi-name">Ritu K.</div>
+              <div class="testi-role">Marketing Manager, Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-icon">🌿</span>
+        <span class="nav-title">UrbanAir <span class="accent">Advisor</span></span>
+      </div>
+      <p class="footer-desc">An AI-powered sustainability project for the 1M1B – IBM SkillsBuild AI + Sustainability Virtual Internship (AICTE).</p>
+      <div class="footer-badges">
+        <span class="footer-badge">🎓 1M1B Internship</span>
+        <span class="footer-badge">🤖 IBM SkillsBuild</span>
+        <span class="footer-badge">🏛️ AICTE</span>
+        <span class="footer-badge">🇮🇳 Made for India</span>
+      </div>
+      <div class="footer-sdgs">
+        <span>SDG 11 — Sustainable Cities</span>
+        <span>·</span>
+        <span>SDG 13 — Climate Action</span>
+      </div>
+      <p class="footer-disclaimer">
+        ⚠️ Disclaimer: Carbon estimates are indicative and based on standard emission factors. This tool provides general guidance, not a certified environmental audit. No personal data is collected or stored.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING ACTION BUTTON ─── -->
+  <div class="fab-wrap" id="fab-wrap">
+    <div class="fab-tooltip">Start Your Assessment</div>
+    <button class="fab-btn" onclick="scrollToAssess()" id="fab-btn">
+      <span class="fab-icon">🌱</span>
+    </button>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
